@@ -15,7 +15,7 @@
   <img src="./assets/cards/projects.svg" width="92%" />
 </p>
 <p align="center">
-  <img src="./assets/cards/weather.svg" width="92%" />
+  <img src="./assets/cards/aesthetic.svg" width="92%" />
 </p>
 <!-- GENERATED_CARDS_END -->
 
