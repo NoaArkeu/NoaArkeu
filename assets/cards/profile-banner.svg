@@ -1,0 +1,68 @@
+<svg width="840" height="210" viewBox="0 0 840 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="840" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Main Card Frame -->
+  <rect x="1" y="1" width="838" height="208" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="1" y="1" width="838" height="208" rx="14" fill="url(#gridPattern)"/>
+  <!-- Top Accent Line -->
+  <rect x="24" y="1" width="792" height="2.5" rx="1.25" fill="url(#accentGrad)"/>
+
+  <!-- Terminal Header Dots -->
+  <circle cx="30" cy="26" r="5" fill="#ef4444" fill-opacity="0.85"/>
+  <circle cx="48" cy="26" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+  <circle cx="66" cy="26" r="5" fill="#10b981" fill-opacity="0.85"/>
+  <text x="86" y="30" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">noa@warsaw-node:~ $ neofetch --profile</text>
+
+  <!-- Left Identity Block -->
+  <text x="32" y="76" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.5">NoaArkeu</text>
+  <text x="32" y="103" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600">Computer Science &amp; Networking · M.Sc. @ Warsaw</text>
+  <text x="32" y="130" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">Building low-level systems, HPC benchmarks, embedded hardware,</text>
+  <text x="32" y="150" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5">and clean full-stack automation tools.</text>
+
+  <!-- Bottom Status Pills -->
+  <rect x="32" y="168" width="128" height="24" rx="6" fill="#0f293a" stroke="#0284c7" stroke-width="0.8"/>
+  <circle cx="46" cy="180" r="3.5" fill="#38bdf8"/>
+  <text x="57" y="184" fill="#bae6fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">ARCH: x86 / RISC-V</text>
+
+  <rect x="170" y="168" width="136" height="24" rx="6" fill="#162238" stroke="#6366f1" stroke-width="0.8"/>
+  <circle cx="184" cy="180" r="3.5" fill="#818cf8"/>
+  <text x="195" y="184" fill="#c7d2fe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">COMPUTE: HPC &amp; ML</text>
+
+  <rect x="316" y="168" width="124" height="24" rx="6" fill="#0d2b26" stroke="#10b981" stroke-width="0.8"/>
+  <circle cx="330" cy="180" r="3.5" fill="#34d399"/>
+  <text x="341" y="184" fill="#a7f3d0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">STATUS: ONLINE</text>
+
+  <!-- Right Spec Box -->
+  <rect x="548" y="46" width="260" height="146" rx="10" fill="#0b1120" fill-opacity="0.85" stroke="#1e293b" stroke-width="1"/>
+  <text x="566" y="70" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">SYSTEM SPECIFICATION</text>
+  <line x1="566" y1="79" x2="790" y2="79" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="566" y="100" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">OS</text>
+  <text x="646" y="100" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">macOS / Linux</text>
+
+  <text x="566" y="121" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">DOMAIN</text>
+  <text x="646" y="121" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Systems &amp; Networks</text>
+
+  <text x="566" y="142" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">LANGUAGES</text>
+  <text x="646" y="142" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">C/C++, Python, Asm</text>
+
+  <text x="566" y="163" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">HARDWARE</text>
+  <text x="646" y="163" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Raspberry Pi 5 / x86</text>
+
+  <text x="566" y="182" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">TIMEZONE</text>
+  <text x="646" y="182" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Europe/Warsaw (CET)</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg width="840" height="236" viewBox="0 0 840 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Card 1: HPC-Benchmark-2026 -->
+  <g transform="translate(0, 0)">
+    <rect x="1" y="1" width="408" height="108" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.2"/>
+    <rect x="1" y="14" width="3" height="24" rx="1.5" fill="#38bdf8"/>
+    <text x="20" y="31" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">HPC-Benchmark-2026</text>
+    <rect x="330" y="16" width="62" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <text x="345" y="29" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Public</text>
+    <text x="20" y="56" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">High-performance compute profiling, memory throughput,</text>
+    <text x="20" y="73" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">and parallel workload benchmarking suite.</text>
+    <circle cx="25" cy="93" r="4.5" fill="#38bdf8"/>
+    <text x="36" y="97" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">HPC / Systems</text>
+    <text x="315" y="97" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">2026 Suite</text>
+  </g>
+
+  <!-- Card 2: x86 -->
+  <g transform="translate(430, 0)">
+    <rect x="1" y="1" width="408" height="108" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.2"/>
+    <rect x="1" y="14" width="3" height="24" rx="1.5" fill="#a78bfa"/>
+    <text x="20" y="31" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">x86</text>
+    <rect x="330" y="16" width="62" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <text x="345" y="29" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Public</text>
+    <text x="20" y="56" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Low-level x86 assembly routines, stack frame management,</text>
+    <text x="20" y="73" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">and instruction-level architecture experiments.</text>
+    <circle cx="25" cy="93" r="4.5" fill="#6E4C13"/>
+    <text x="36" y="97" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Assembly</text>
+    <text x="315" y="97" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Low-Level</text>
+  </g>
+
+  <!-- Card 3: pi5project -->
+  <g transform="translate(0, 126)">
+    <rect x="1" y="1" width="408" height="108" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.2"/>
+    <rect x="1" y="14" width="3" height="24" rx="1.5" fill="#34d399"/>
+    <text x="20" y="31" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">pi5project</text>
+    <rect x="330" y="16" width="62" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <text x="345" y="29" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Public</text>
+    <text x="20" y="56" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Raspberry Pi 5 edge computing experiments, hardware</text>
+    <text x="20" y="73" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">interfacing, and embedded Linux automation.</text>
+    <circle cx="25" cy="93" r="4.5" fill="#3572A5"/>
+    <text x="36" y="97" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Python</text>
+    <text x="315" y="97" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Edge / Pi 5</text>
+  </g>
+
+  <!-- Card 4: noaarkeu-site -->
+  <g transform="translate(430, 126)">
+    <rect x="1" y="1" width="408" height="108" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.2"/>
+    <rect x="1" y="14" width="3" height="24" rx="1.5" fill="#f59e0b"/>
+    <text x="20" y="31" fill="#58a6ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">noaarkeu-site</text>
+    <rect x="330" y="16" width="62" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="0.8"/>
+    <text x="345" y="29" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Public</text>
+    <text x="20" y="56" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Interactive personal developer portfolio and web</text>
+    <text x="20" y="73" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">showcase hosted on GitHub Pages.</text>
+    <circle cx="25" cy="93" r="4.5" fill="#f1e05a"/>
+    <text x="36" y="97" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">JavaScript</text>
+    <text x="315" y="97" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Web / Pages</text>
+  </g>
+</svg>
