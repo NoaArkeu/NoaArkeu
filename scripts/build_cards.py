@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+import datetime
 import os
 from pathlib import Path
 import requests
@@ -9,7 +10,10 @@ USERNAME = os.getenv("USERNAME", "NoaArkeu")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 API = "https://api.github.com"
 
-HEADERS = {"Accept": "application/vnd.github+json"}
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "NoaArkeu-Profile-Builder/2.0",
+}
 if TOKEN:
     HEADERS["Authorization"] = f"Bearer {TOKEN}"
 
@@ -18,15 +22,45 @@ CARDS_DIR = ROOT / "assets" / "cards"
 CARDS_DIR.mkdir(parents=True, exist_ok=True)
 README_PATH = ROOT / "README.md"
 
+LANG_COLORS = {
+    "Python": "#3572A5",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Assembly": "#6E4C13",
+    "C": "#555555",
+    "C++": "#f34b7d",
+    "C#": "#178600",
+    "Shell": "#89e051",
+    "Rust": "#dea584",
+    "Go": "#00ADD8",
+}
+
 
 def esc(s: str) -> str:
-    return (s.replace("&", "&amp;")
-             .replace("<", "&lt;")
-             .replace(">", "&gt;")
-             .replace('"', "&quot;"))
+    return (
+        s.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
 
 
-def gh_repos(username: str, per_page=20):
+def truncate(text: str, max_len: int) -> str:
+    text = " ".join((text or "").split())
+    if len(text) <= max_len:
+        return text
+    return text[: max_len - 1].rstrip() + "…"
+
+
+def gh_user(username: str) -> dict:
+    r = requests.get(f"{API}/users/{username}", headers=HEADERS, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def gh_repos(username: str, per_page=30) -> list[dict]:
     url = f"{API}/users/{username}/repos"
     params = {"sort": "pushed", "per_page": per_page, "type": "owner"}
     r = requests.get(url, headers=HEADERS, params=params, timeout=20)
@@ -34,54 +68,145 @@ def gh_repos(username: str, per_page=20):
     return r.json()
 
 
-def shell(title: str, body: str, w=760, h=230):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+def card_hero(user: dict, repos: list[dict]) -> str:
+    public_repos = user.get("public_repos", len(repos))
+    total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+    langs = []
+    for r in repos:
+        lang = r.get("language")
+        if lang and lang not in langs:
+            langs.append(lang)
+    top_langs = " · ".join(langs[:4]) if langs else "Python · JS · IoT"
+    updated = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d UTC")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="165" viewBox="0 0 760 165">
   <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#f7fbf9"/>
-      <stop offset="100%" stop-color="#e8f5ef"/>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1215"/>
+      <stop offset="55%" stop-color="#101c1f"/>
+      <stop offset="100%" stop-color="#0c171a"/>
     </linearGradient>
-    <linearGradient id="mint" x1="0" x2="1">
-      <stop offset="0%" stop-color="#8adbc8"/>
-      <stop offset="100%" stop-color="#6ec6b4"/>
+    <linearGradient id="heroBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ce0c8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#2a4644" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
     </linearGradient>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1f5a4e" flood-opacity="0.12"/>
-    </filter>
+    <radialGradient id="heroGlow" cx="82%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#6ec6b4" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b1215" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="heroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#6ec6b4" stroke-width="0.5" stroke-opacity="0.07"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect x="6" y="6" width="748" height="153" rx="22" ry="22"/>
+    </clipPath>
   </defs>
 
-  <rect x="10" y="10" rx="24" ry="24" width="{w-20}" height="{h-20}" fill="url(#bg)" stroke="#ffffff" filter="url(#shadow)"/>
-  <rect x="28" y="28" rx="10" ry="10" width="10" height="28" fill="url(#mint)"/>
-  <text x="48" y="49" font-size="24" font-family="Segoe UI, Arial, sans-serif" fill="#2f3b3a" font-weight="700">{esc(title)}</text>
-  {body}
-</svg>"""
+  <rect x="6" y="6" width="748" height="153" rx="22" ry="22" fill="url(#heroBg)" stroke="url(#heroBorder)" stroke-width="1.3"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="6" y="6" width="748" height="153" fill="url(#heroGrid)"/>
+    <rect x="6" y="6" width="748" height="153" fill="url(#heroGlow)"/>
 
+    <rect x="30" y="26" width="112" height="22" rx="11" fill="#6ec6b4" fill-opacity="0.14" stroke="#6ec6b4" stroke-opacity="0.35" stroke-width="0.9"/>
+    <circle cx="44" cy="37" r="3.2" fill="#6ec6b4"/>
+    <text x="54" y="40.5" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1.3" fill="#9be8d6">PROFILE · LIVE</text>
 
-def card_projects(repos):
-    repos = [r for r in repos if not r.get("fork")]
-    repos = [r for r in repos if r.get("name", "").lower() != USERNAME.lower()]
-    top = repos[:3]
+    <text x="30" y="84" font-size="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" letter-spacing="-0.5" fill="#f0fdf9">NoaArkeu</text>
+    <text x="30" y="110" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#9ab8b2">Python &amp; Automation · Embedded / IoT · Cute &amp; Practical Interfaces</text>
+    <text x="30" y="135" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">Stack: {esc(top_langs)}</text>
 
-    y = 94
-    lines = []
-    for r in top:
-        name = r.get("name", "unknown")
-        lang = r.get("language") or "Unknown"
-        stars = r.get("stargazers_count", 0)
-        updated = (r.get("pushed_at") or "")[:10]
-        lines.append(
-            f'<text x="48" y="{y}" font-size="15" font-family="Segoe UI, Arial" fill="#334240">• {esc(name)} · {esc(lang)} · ★{stars} · {updated}</text>'
-        )
-        y += 34
+    <g transform="translate(492, 28)">
+      <rect x="0" y="0" width="112" height="108" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="16" y="28" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1" fill="#7ce0c8">REPOS</text>
+      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">{public_repos}</text>
+      <text x="16" y="88" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">Public Projects</text>
+    </g>
 
-    if not lines:
-        lines = ['<text x="48" y="95" font-size="15" font-family="Segoe UI, Arial" fill="#6b807c">No public projects yet</text>']
-
-    body = "\n  ".join(lines) + """
-  <rect x="540" y="78" rx="12" ry="12" width="180" height="42" fill="#ffffff" stroke="#dff0ea"/>
-  <text x="556" y="105" font-size="14" font-family="Segoe UI, Arial" fill="#3b9c87">Data: GitHub API</text>
+    <g transform="translate(616, 28)">
+      <rect x="0" y="0" width="114" height="108" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="16" y="28" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1" fill="#38bdf8">STARS</text>
+      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">{total_stars}</text>
+      <text x="16" y="88" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">{esc(updated)}</text>
+    </g>
+  </g>
+</svg>
 """
-    return shell("📦 Recent Projects", body, h=230)
+
+
+def card_projects(repos: list[dict]) -> str:
+    filtered = [
+        r for r in repos
+        if not r.get("fork") and r.get("name", "").lower() != USERNAME.lower()
+    ]
+    top = filtered[:4]
+
+    cards_svg = []
+    positions = [(28, 72), (388, 72), (28, 166), (388, 166)]
+
+    for idx, r in enumerate(top):
+        x, y = positions[idx]
+        name = truncate(r.get("name", "unknown"), 24)
+        desc = truncate(r.get("description") or "Active repository · Crafted with care", 42)
+        lang = r.get("language") or "Project"
+        lang_color = LANG_COLORS.get(lang, "#6ec6b4")
+        stars = r.get("stargazers_count", 0)
+        pushed = (r.get("pushed_at") or "")[:10]
+
+        cards_svg.append(f"""
+    <g transform="translate({x}, {y})">
+      <rect x="0" y="0" width="344" height="82" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="16" y="25" font-size="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" fill="#f0fdf9">{esc(name)}</text>
+      <text x="16" y="45" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">{esc(desc)}</text>
+      <circle cx="21" cy="64" r="4.2" fill="{lang_color}"/>
+      <text x="31" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#cde6e0">{esc(lang)}</text>
+      <text x="165" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">★ {stars}</text>
+      <text x="262" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">{esc(pushed)}</text>
+    </g>""")
+
+    if not cards_svg:
+        cards_svg.append(
+            '<text x="36" y="110" font-size="14" font-family="Segoe UI, Arial" fill="#8fb3ad">No public projects yet</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270">
+  <defs>
+    <linearGradient id="projBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1417"/>
+      <stop offset="55%" stop-color="#111d20"/>
+      <stop offset="100%" stop-color="#0c1719"/>
+    </linearGradient>
+    <linearGradient id="projBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7ce0c8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#2a4644" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="projGlow" cx="15%" cy="15%" r="55%">
+      <stop offset="0%" stop-color="#6ec6b4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d1417" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="projGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#6ec6b4" stroke-width="0.5" stroke-opacity="0.06"/>
+    </pattern>
+    <clipPath id="projClip">
+      <rect x="6" y="6" width="748" height="258" rx="22" ry="22"/>
+    </clipPath>
+  </defs>
+
+  <rect x="6" y="6" width="748" height="258" rx="22" ry="22" fill="url(#projBg)" stroke="url(#projBorder)" stroke-width="1.3"/>
+  <g clip-path="url(#projClip)">
+    <rect x="6" y="6" width="748" height="258" fill="url(#projGrid)"/>
+    <rect x="6" y="6" width="748" height="258" fill="url(#projGlow)"/>
+
+    <rect x="28" y="26" width="166" height="24" rx="12" fill="#6ec6b4" fill-opacity="0.14" stroke="#6ec6b4" stroke-opacity="0.35" stroke-width="0.9"/>
+    <circle cx="42" cy="38" r="3.2" fill="#6ec6b4"/>
+    <text x="52" y="41.5" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1.2" fill="#9be8d6">RECENT · PROJECTS</text>
+    <text x="615" y="42" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">Synced via GitHub API</text>
+    {''.join(cards_svg)}
+  </g>
+</svg>
+"""
 
 
 def card_aesthetic():
@@ -227,15 +352,18 @@ def save(path: Path, text: str):
 def update_readme():
     block = """<!-- GENERATED_CARDS_START -->
 <p align="center">
-  <img src="./assets/cards/projects.svg" width="92%" />
+  <img src="./assets/cards/hero.svg" width="95%" alt="NoaArkeu Profile Banner" />
 </p>
 <p align="center">
-  <img src="./assets/cards/aesthetic.svg" width="92%" />
+  <img src="./assets/cards/projects.svg" width="95%" alt="Recent Projects" />
+</p>
+<p align="center">
+  <img src="./assets/cards/aesthetic.svg" width="95%" alt="NOA Studio" />
 </p>
 <!-- GENERATED_CARDS_END -->"""
 
     if not README_PATH.exists():
-        README_PATH.write_text("# Hi, I'm NoaArkeu 👋\n\n" + block + "\n", encoding="utf-8")
+        README_PATH.write_text(block + "\n", encoding="utf-8")
         return
 
     content = README_PATH.read_text(encoding="utf-8")
@@ -250,11 +378,13 @@ def update_readme():
 
 
 def main():
-    repos = gh_repos(USERNAME, per_page=20)
+    user = gh_user(USERNAME)
+    repos = gh_repos(USERNAME, per_page=30)
+    save(CARDS_DIR / "hero.svg", card_hero(user, repos))
     save(CARDS_DIR / "projects.svg", card_projects(repos))
     save(CARDS_DIR / "aesthetic.svg", card_aesthetic())
     update_readme()
-    print("Generated: projects.svg / aesthetic.svg + README updated.")
+    print("Generated: hero.svg / projects.svg / aesthetic.svg + README updated.")
 
 
 if __name__ == "__main__":

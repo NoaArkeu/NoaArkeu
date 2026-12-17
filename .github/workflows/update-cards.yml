@@ -10,7 +10,7 @@ on:
   push:
     paths:
       - 'scripts/**'
-      - '.github/workflows/sync.yml'
+      - '.github/workflows/update-cards.yml'
 
 permissions:
   contents: write
