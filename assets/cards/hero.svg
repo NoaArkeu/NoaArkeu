@@ -34,19 +34,19 @@
 
     <text x="30" y="84" font-size="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" letter-spacing="-0.5" fill="#f0fdf9">NoaArkeu</text>
     <text x="30" y="110" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#9ab8b2">Python &amp; Automation · Embedded / IoT · Cute &amp; Practical Interfaces</text>
-    <text x="30" y="135" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">Stack: Python · JS · IoT</text>
+    <text x="30" y="135" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">Stack: Python · JavaScript · Assembly</text>
 
     <g transform="translate(492, 28)">
       <rect x="0" y="0" width="112" height="108" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
       <text x="16" y="28" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1" fill="#7ce0c8">REPOS</text>
-      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">0</text>
+      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">10</text>
       <text x="16" y="88" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">Public Projects</text>
     </g>
 
     <g transform="translate(616, 28)">
       <rect x="0" y="0" width="114" height="108" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.1"/>
       <text x="16" y="28" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1" fill="#38bdf8">STARS</text>
-      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">0</text>
+      <text x="16" y="64" font-size="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" fill="#f0fdf9">6</text>
       <text x="16" y="88" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">2026-12-17 UTC</text>
     </g>
   </g>

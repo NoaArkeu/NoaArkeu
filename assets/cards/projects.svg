@@ -31,6 +31,42 @@
     <circle cx="42" cy="38" r="3.2" fill="#6ec6b4"/>
     <text x="52" y="41.5" font-size="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" letter-spacing="1.2" fill="#9be8d6">RECENT · PROJECTS</text>
     <text x="615" y="42" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">Synced via GitHub API</text>
-    <text x="36" y="110" font-size="14" font-family="Segoe UI, Arial" fill="#8fb3ad">No public projects yet</text>
+    
+    <g transform="translate(28, 72)">
+      <rect x="0" y="0" width="344" height="82" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="16" y="25" font-size="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" fill="#f0fdf9">watchman-dashboard</text>
+      <text x="16" y="45" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">My first AI-automated weather dashboard.</text>
+      <circle cx="21" cy="64" r="4.2" fill="#3572A5"/>
+      <text x="31" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#cde6e0">Python</text>
+      <text x="165" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">★ 1</text>
+      <text x="262" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">2026-12-17</text>
+    </g>
+    <g transform="translate(388, 72)">
+      <rect x="0" y="0" width="344" height="82" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="16" y="25" font-size="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" fill="#f0fdf9">poke-tactics</text>
+      <text x="16" y="45" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">Active repository · Crafted with care</text>
+      <circle cx="21" cy="64" r="4.2" fill="#f1e05a"/>
+      <text x="31" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#cde6e0">JavaScript</text>
+      <text x="165" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">★ 0</text>
+      <text x="262" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">2026-12-15</text>
+    </g>
+    <g transform="translate(28, 166)">
+      <rect x="0" y="0" width="344" height="82" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="16" y="25" font-size="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" fill="#f0fdf9">NoaDex</text>
+      <text x="16" y="45" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">PKHeX.Core + AutoLegalityMod 全世代极稀有/最古老/全…</text>
+      <circle cx="21" cy="64" r="4.2" fill="#3572A5"/>
+      <text x="31" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#cde6e0">Python</text>
+      <text x="165" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">★ 1</text>
+      <text x="262" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">2026-12-12</text>
+    </g>
+    <g transform="translate(388, 166)">
+      <rect x="0" y="0" width="344" height="82" rx="14" fill="#ffffff" fill-opacity="0.045" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="16" y="25" font-size="14.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="700" fill="#f0fdf9">x86</text>
+      <text x="16" y="45" font-size="11.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">Arch</text>
+      <circle cx="21" cy="64" r="4.2" fill="#6E4C13"/>
+      <text x="31" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#cde6e0">Assembly</text>
+      <text x="165" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#8fb3ad">★ 0</text>
+      <text x="262" y="67.5" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" fill="#6b8f89">2026-05-06</text>
+    </g>
   </g>
 </svg>
